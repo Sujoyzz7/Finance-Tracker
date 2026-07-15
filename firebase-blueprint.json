@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Represents an income or expense transaction",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "amount": { "type": "number" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "card", "bank_transfer", "other"] },
+        "attachmentUrl": { "type": "string" },
+        "isRecurring": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "type", "amount", "category", "date", "paymentMethod", "isRecurring"]
+    },
+    "Budget": {
+      "title": "Budget",
+      "description": "Represents a monthly budget limit for a category",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "month": { "type": "string" },
+        "category": { "type": "string" },
+        "limitAmount": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "month", "category", "limitAmount"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Represents a user's settings and profile information",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "currency": { "type": "string" },
+        "timezone": { "type": "string" },
+        "language": { "type": "string" },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "emailNotifications": { "type": "boolean" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "currency", "theme"]
+    }
+  },
+  "firestore": {
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Collection of transactions for all users"
+    },
+    "/budgets/{budgetId}": {
+      "schema": "Budget",
+      "description": "Collection of monthly budget limits"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles and configuration settings"
+    }
+  }
+}
